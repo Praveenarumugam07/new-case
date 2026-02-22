@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EShopX – Full Stack E-Commerce Project Documentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+            color: #1a1a2e;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .cover {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff;
+            padding: 80px 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            page-break-after: always;
+        }
+
+        .cover h1 {
+            font-size: 52px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #6c63ff, #e96c8a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cover .subtitle {
+            font-size: 22px;
+            color: #a0aec0;
+            margin-bottom: 40px;
+        }
+
+        .cover .badge {
+            display: inline-block;
+            background: rgba(108, 99, 255, 0.2);
+            border: 1px solid #6c63ff;
+            border-radius: 20px;
+            padding: 6px 18px;
+            font-size: 13px;
+            margin: 4px;
+            color: #b4b0ff;
+        }
+
+        .cover .meta {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        .cover .meta-item span {
+            display: block;
+            font-size: 12px;
+            color: #718096;
+            margin-bottom: 4px;
+        }
+
+        .cover .meta-item strong {
+            font-size: 16px;
+            color: #e2e8f0;
+        }
+
+        section {
+            padding: 50px 60px;
+            page-break-inside: avoid;
+        }
+
+        section:nth-child(even) {
+            background: #f8f9fc;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a2e;
+            border-left: 5px solid #6c63ff;
+            padding-left: 16px;
+            margin-bottom: 24px;
+            margin-top: 10px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin: 24px 0 12px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 6px;
+        }
+
+        h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #4a5568;
+            margin: 16px 0 8px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            color: #4a5568;
+        }
+
+        ul,
+        ol {
+            margin: 8px 0 16px 24px;
+            color: #4a5568;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .tech-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .tech-card .icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .tech-card h4 {
+            margin: 0 0 6px;
+            font-size: 15px;
+            color: #1a1a2e;
+        }
+
+        .tech-card p {
+            font-size: 12px;
+            color: #718096;
+            margin: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 13px;
+        }
+
+        th {
+            background: #6c63ff;
+            color: #fff;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 9px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+        }
+
+        tr:nth-child(even) td {
+            background: #f8f9fc;
+        }
+
+        code {
+            background: #eef0f8;
+            color: #6c63ff;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+        }
+
+        .api-block {
+            background: #1a1a2e;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            color: #e2e8f0;
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+        }
+
+        .method {
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 11px;
+            margin-right: 10px;
+        }
+
+        .get {
+            background: #38a169;
+            color: #fff;
+        }
+
+        .post {
+            background: #3182ce;
+            color: #fff;
+        }
+
+        .put {
+            background: #d69e2e;
+            color: #fff;
+        }
+
+        .delete {
+            background: #e53e3e;
+            color: #fff;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 16px;
+            padding: 16px;
+            background: #fff;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .step-num {
+            background: linear-gradient(135deg, #6c63ff, #e96c8a);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            font-size: 15px;
+        }
+
+        .flow-step .content h4 {
+            margin: 0 0 4px;
+            color: #1a1a2e;
+        }
+
+        .flow-step .content p {
+            margin: 0;
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .module-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .module-card h4 {
+            color: #6c63ff;
+            margin: 0 0 8px;
+        }
+
+        .toc {
+            background: #f0f0ff;
+            border-radius: 12px;
+            padding: 30px 40px;
+            margin: 20px 0;
+        }
+
+        .toc h3 {
+            border: none;
+            padding: 0;
+            color: #6c63ff;
+            margin-bottom: 16px;
+        }
+
+        .toc ol {
+            margin-left: 20px;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .validation-list li {
+            list-style: none;
+            margin-bottom: 6px;
+        }
+
+        .validation-list li::before {
+            content: "✅ ";
+        }
+
+        .warn-list li {
+            list-style: none;
+        }
+
+        .warn-list li::before {
+            content: "⚠️ ";
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea22, #764ba222);
+            border-left: 4px solid #6c63ff;
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        @media print {
+            .cover {
+                page-break-after: always;
+            }
+
+            section {
+                page-break-inside: auto;
+            }
+
+            h2 {
+                page-break-before: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- COVER PAGE -->
+    <div class="cover">
+        <div style="font-size:48px;margin-bottom:20px;">🛍️</div>
+        <h1>EShopX</h1>
+        <div class="subtitle">Full-Stack E-Commerce Application – Project Documentation</div>
+        <div>
+            <span class="badge">Spring Boot 3</span>
+            <span class="badge">Angular 17</span>
+            <span class="badge">H2 Database</span>
+            <span class="badge">JDBC</span>
+            <span class="badge">BCrypt Security</span>
+            <span class="badge">REST API</span>
+        </div>
+        <div class="meta">
+            <div class="meta-item"><span>Project Type</span><strong>Full-Stack Web Application</strong></div>
+            <div class="meta-item"><span>Backend Port</span><strong>localhost:8080</strong></div>
+            <div class="meta-item"><span>Frontend Port</span><strong>localhost:4200</strong></div>
+            <div class="meta-item"><span>Database</span><strong>H2 File-based (Persistent)</strong></div>
+            <div class="meta-item"><span>Architecture</span><strong>MVC + REST + SPA</strong></div>
+            <div class="meta-item"><span>Date</span><strong>February 2026</strong></div>
+        </div>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <section>
+        <h2>📋 Table of Contents</h2>
+        <div class="toc">
+            <h3>Contents</h3>
+            <ol>
+                <li>Project Overview</li>
+                <li>Technology Stack</li>
+                <li>Project Structure</li>
+                <li>Database Schema</li>
+                <li>Backend – API Endpoints</li>
+                <li>Backend – Service Layer</li>
+                <li>Frontend – Customer Modules</li>
+                <li>Frontend – Admin Modules</li>
+                <li>Security & Validation</li>
+                <li>User Flow Walkthrough</li>
+                <li>How to Run the Project</li>
+                <li>Key Features Summary</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 1. PROJECT OVERVIEW -->
+    <section>
+        <h2>1. Project Overview</h2>
+        <p><strong>EShopX</strong> is a complete full-stack e-commerce web application that simulates a real online
+            shopping platform. It consists of a <strong>Spring Boot REST API backend</strong> and an <strong>Angular 17
+                Single Page Application (SPA) frontend</strong>, connected via HTTP.</p>
+        <div class="highlight">
+            <strong>Core Idea:</strong> Customers can register, browse products, manage their cart, make payments, view
+            orders and give feedback. Admins can manage products, view customers, manage orders and view all feedback.
+        </div>
+        <h3>User Roles</h3>
+        <table>
+            <tr>
+                <th>Role</th>
+                <th>Login Method</th>
+                <th>Access</th>
+            </tr>
+            <tr>
+                <td><strong>Customer</strong></td>
+                <td>Customer ID + Password</td>
+                <td>Register, Browse, Cart, Payment, Orders, Profile, Feedback</td>
+            </tr>
+            <tr>
+                <td><strong>Admin</strong></td>
+                <td>Username + Password</td>
+                <td>Dashboard, Products (CRUD), Orders, Customers, Status, Feedback</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- 2. TECHNOLOGY STACK -->
+    <section>
+        <h2>2. Technology Stack</h2>
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="icon">☕</div>
+                <h4>Spring Boot 3</h4>
+                <p>Backend REST API framework with auto-configuration and embedded Tomcat server on port 8080</p>
+            </div>
+            <div class="tech-card">
+                <div class="icon">🔷</div>
+                <h4>Angular 17</h4>
+                <p>Frontend SPA framework with component-based architecture. Runs on port 4200 via Angular CLI</p>
+            </div>
+            <div class="tech-card">
+                <div class="icon">🗄️</div>
+                <h4>H2 Database</h4>
+                <p>File-based embedded SQL database (<code>ecommercedb.mv.db</code>). Data persists across restarts</p>
+            </div>
+            <div class="tech-card">
+                <div class="icon">🔌</div>
+                <h4>Spring JDBC</h4>
+                <p>Raw SQL queries via <code>JdbcTemplate</code> — no JPA/Hibernate. Full SQL control</p>
+            </div>
+            <div class="tech-card">
+                <div class="icon">🔒</div>
+                <h4>BCrypt</h4>
+                <p>All passwords hashed with BCryptPasswordEncoder before storing in the database</p>
+            </div>
+            <div class="tech-card">
+                <div class="icon">🌐</div>
+                <h4>REST + CORS</h4>
+                <p>JSON-based REST API with CORS enabled for <code>http://localhost:4200</code></p>
+            </div>
+            <div class="tech-card">
+                <div class="icon">🎨</div>
+                <h4>Vanilla CSS</h4>
+                <p>Custom dark-mode design system with CSS variables, glassmorphism, and gradient effects</p>
+            </div>
+            <div class="tech-card">
+                <div class="icon">📦</div>
+                <h4>Maven</h4>
+                <p>Backend dependency management and build tool (<code>pom.xml</code>)</p>
+            </div>
+            <div class="tech-card">
+                <div class="icon">🟢</div>
+                <h4>Node / NPM</h4>
+                <p>Frontend package management. Angular dependencies managed via <code>package.json</code></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PROJECT STRUCTURE -->
+    <section>
+        <h2>3. Project Structure</h2>
+        <h3>Backend Structure (<code>ecommerce-backend/</code>)</h3>
+        <div class="api-block">
+            src/main/java/com/ecommerce/
+            ├── EcommerceApplication.java ← Spring Boot entry point
+            ├── config/
+            │ └── WebConfig.java ← CORS configuration
+            ├── controller/
+            │ ├── CustomerController.java ← /api/customer
+            │ ├── AdminController.java ← /api/admin
+            │ ├── ProductController.java ← /api/product
+            │ ├── CartController.java ← /api/cart
+            │ ├── PaymentController.java ← /api/payment
+            │ ├── OrderController.java ← /api/order
+            │ └── FeedbackController.java ← /api/feedback
+            ├── service/
+            │ ├── CustomerService.java
+            │ ├── AdminService.java
+            │ ├── ProductService.java
+            │ ├── CartService.java
+            │ ├── PaymentService.java
+            │ ├── OrderService.java
+            │ └── FeedbackService.java
+            ├── repository/ ← Raw JDBC SQL queries
+            ├── model/ ← Plain Java POJO classes
+            └── resources/
+            ├── application.properties
+            ├── schema.sql ← Table definitions
+            └── data.sql ← Seed data (products + admin)
+        </div>
+
+        <h3>Frontend Structure (<code>ecommerce-frontend/src/app/</code>)</h3>
+        <div class="api-block">
+            components/
+            ├── customer/
+            │ ├── customer-login/ ← Customer login page
+            │ ├── register/ ← New customer registration
+            │ ├── home/ ← Product browsing grid
+            │ ├── cart/ ← Shopping cart
+            │ ├── payment/ ← Credit Card / UPI payment
+            │ ├── my-orders/ ← Order history
+            │ ├── cancel-order/ ← Cancel an order
+            │ ├── profile/ ← View & edit profile
+            │ └── add-feedback/ ← Submit order feedback
+            ├── admin/
+            │ ├── admin-login/
+            │ ├── admin-home/ ← Dashboard with product cards
+            │ ├── add-product/
+            │ ├── update-product/
+            │ ├── view-products/ ← Table with image thumbnails
+            │ ├── view-customers/
+            │ ├── admin-orders/
+            │ ├── admin-cancel-order/ ← Change order status
+            │ ├── view-feedback/ ← All customer reviews
+            │ ├── search-product/
+            │ └── delete-product/
+            ├── shared/
+            │ ├── navbar/ ← Customer navbar
+            │ └── admin-navbar/ ← Admin navbar
+            services/ ← HTTP API services
+            models/models.ts ← TypeScript interfaces
+            guards/ ← Route protection (AuthGuard, AdminGuard)
+        </div>
+    </section>
+
+    <!-- 4. DATABASE SCHEMA -->
+    <section>
+        <h2>4. Database Schema</h2>
+        <p>The database uses <strong>H2 file-based storage</strong>. Schema is created with <code>IF NOT EXISTS</code>
+            so data persists across server restarts. Tables are defined in <code>schema.sql</code>.</p>
+
+        <h3>CUSTOMER Table</h3>
+        <table>
+            <tr>
+                <th>Column</th>
+                <th>Type</th>
+                <th>Constraint</th>
+            </tr>
+            <tr>
+                <td>customer_id</td>
+                <td>VARCHAR(20)</td>
+                <td>PRIMARY KEY (e.g. CUST0001)</td>
+            </tr>
+            <tr>
+                <td>name</td>
+                <td>VARCHAR(50)</td>
+                <td>NOT NULL</td>
+            </tr>
+            <tr>
+                <td>country, state, city</td>
+                <td>VARCHAR(100)</td>
+                <td>NOT NULL</td>
+            </tr>
+            <tr>
+                <td>address1</td>
+                <td>TEXT</td>
+                <td>NOT NULL</td>
+            </tr>
+            <tr>
+                <td>address2</td>
+                <td>TEXT</td>
+                <td>Optional</td>
+            </tr>
+            <tr>
+                <td>zip_code</td>
+                <td>VARCHAR(20)</td>
+                <td>NOT NULL</td>
+            </tr>
+            <tr>
+                <td>phone_number</td>
+                <td>VARCHAR(20)</td>
+                <td>NOT NULL</td>
+            </tr>
+            <tr>
+                <td>email</td>
+                <td>VARCHAR(100)</td>
+                <td>UNIQUE, NOT NULL</td>
+            </tr>
+            <tr>
+                <td>password</td>
+                <td>VARCHAR(255)</td>
+                <td>BCrypt hashed</td>
+            </tr>
+            <tr>
+                <td>created_at</td>
+                <td>TIMESTAMP</td>
+                <td>DEFAULT CURRENT_TIMESTAMP</td>
+            </tr>
+        </table>
+
+        <h3>PRODUCT Table</h3>
+        <table>
+            <tr>
+                <th>Column</th>
+                <th>Type</th>
+                <th>Notes</th>
+            </tr>
+            <tr>
+                <td>product_id</td>
+                <td>INT AUTO_INCREMENT</td>
+                <td>PRIMARY KEY</td>
+            </tr>
+            <tr>
+                <td>product_name</td>
+                <td>VARCHAR(50)</td>
+                <td>UNIQUE</td>
+            </tr>
+            <tr>
+                <td>product_image</td>
+                <td>VARCHAR(500)</td>
+                <td>Relative path to assets</td>
+            </tr>
+            <tr>
+                <td>product_price</td>
+                <td>DECIMAL(10,2)</td>
+                <td>NOT NULL</td>
+            </tr>
+            <tr>
+                <td>product_category</td>
+                <td>VARCHAR(100)</td>
+                <td>Electronics, Fashion, etc.</td>
+            </tr>
+            <tr>
+                <td>product_description</td>
+                <td>TEXT</td>
+                <td>NOT NULL</td>
+            </tr>
+            <tr>
+                <td>quantity_available</td>
+                <td>INT</td>
+                <td>DEFAULT 0</td>
+            </tr>
+            <tr>
+                <td>product_status</td>
+                <td>VARCHAR(20)</td>
+                <td>'Active' or 'Inactive'</td>
+            </tr>
+            <tr>
+                <td>is_deleted</td>
+                <td>BOOLEAN</td>
+                <td>Soft delete flag</td>
+            </tr>
+        </table>
+
+        <h3>Other Tables</h3>
+        <table>
+            <tr>
+                <th>Table</th>
+                <th>Purpose</th>
+                <th>Key Columns</th>
+            </tr>
+            <tr>
+                <td>ADMIN</td>
+                <td>Admin user credentials</td>
+                <td>admin_id, username, password (BCrypt)</td>
+            </tr>
+            <tr>
+                <td>CART</td>
+                <td>One cart per customer</td>
+                <td>cart_id, customer_id (FK)</td>
+            </tr>
+            <tr>
+                <td>CART_ITEMS</td>
+                <td>Items inside a cart</td>
+                <td>cart_item_id, cart_id (FK), product_id (FK), quantity</td>
+            </tr>
+            <tr>
+                <td>ORDERS</td>
+                <td>Placed orders</td>
+                <td>order_id, customer_id (FK), status, total_price, arriving_date</td>
+            </tr>
+            <tr>
+                <td>ORDER_ITEMS</td>
+                <td>Products in an order</td>
+                <td>order_item_id, order_id (FK), product snapshot</td>
+            </tr>
+            <tr>
+                <td>INVOICE</td>
+                <td>Payment receipt</td>
+                <td>transaction_id, order_id, payment_mode, total_amount</td>
+            </tr>
+            <tr>
+                <td>FEEDBACK</td>
+                <td>Customer reviews</td>
+                <td>order_id (FK), customer_id (FK), rating (1–5), description</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- 5. API ENDPOINTS -->
+    <section>
+        <h2>5. Backend – REST API Endpoints</h2>
+        <p>Base URL: <code>http://localhost:8080</code></p>
+
+        <h3>Customer APIs — <code>/api/customer</code></h3>
+        <div class="api-block"><span class="method post">POST</span>/api/customer/register — Register new customer</div>
+        <div class="api-block"><span class="method post">POST</span>/api/customer/login — Login with Customer ID +
+            Password</div>
+        <div class="api-block"><span class="method get">GET</span>/api/customer/{customerId} — Get customer profile
+        </div>
+        <div class="api-block"><span class="method put">PUT</span>/api/customer/{customerId} — Update customer profile
+        </div>
+        <div class="api-block"><span class="method get">GET</span>/api/customer/all — Get all customers (Admin)</div>
+
+        <h3>Product APIs — <code>/api/product</code></h3>
+        <div class="api-block"><span class="method get">GET</span>/api/product/active — All active products (Customer
+            view)</div>
+        <div class="api-block"><span class="method get">GET</span>/api/product/all — All products including deleted
+            (Admin)</div>
+        <div class="api-block"><span class="method get">GET</span>/api/product/categories — Distinct category list</div>
+        <div class="api-block"><span class="method post">POST</span>/api/product/add — Add new product (Admin)</div>
+        <div class="api-block"><span class="method put">PUT</span>/api/product/update/{id} — Update product (Admin)
+        </div>
+        <div class="api-block"><span class="method delete">DELETE</span>/api/product/delete/{id} — Soft delete product
+            (Admin)</div>
+
+        <h3>Cart APIs — <code>/api/cart</code></h3>
+        <div class="api-block"><span class="method get">GET</span>/api/cart/{customerId} — Get cart items</div>
+        <div class="api-block"><span class="method post">POST</span>/api/cart/{customerId}/add — Add item to cart</div>
+        <div class="api-block"><span class="method put">PUT</span>/api/cart/{customerId}/update/{cartItemId} — Update
+            quantity</div>
+        <div class="api-block"><span class="method delete">DELETE</span>/api/cart/{customerId}/remove/{cartItemId} —
+            Remove item</div>
+        <div class="api-block"><span class="method delete">DELETE</span>/api/cart/{customerId}/clear — Clear entire cart
+        </div>
+
+        <h3>Payment APIs — <code>/api/payment</code></h3>
+        <div class="api-block"><span class="method post">POST</span>/api/payment/process — Process payment (Credit Card
+            / UPI)</div>
+        <div class="api-block"><span class="method get">GET</span>/api/payment/invoice/{orderId} — Get invoice by order
+            ID</div>
+
+        <h3>Order APIs — <code>/api/order</code></h3>
+        <div class="api-block"><span class="method get">GET</span>/api/order/customer/{customerId} — Customer's order
+            history</div>
+        <div class="api-block"><span class="method get">GET</span>/api/order/all — All orders (Admin)</div>
+        <div class="api-block"><span class="method put">PUT</span>/api/order/cancel/{orderId} — Cancel an order</div>
+        <div class="api-block"><span class="method put">PUT</span>/api/order/status/{orderId} — Change order status
+            (Admin)</div>
+
+        <h3>Feedback APIs — <code>/api/feedback</code></h3>
+        <div class="api-block"><span class="method post">POST</span>/api/feedback/add — Submit feedback (Delivered
+            orders only)</div>
+        <div class="api-block"><span class="method get">GET</span>/api/feedback/all — All feedbacks (Admin)</div>
+        <div class="api-block"><span class="method get">GET</span>/api/feedback/order/{orderId} — Feedback for a
+            specific order</div>
+
+        <h3>Admin APIs — <code>/api/admin</code></h3>
+        <div class="api-block"><span class="method post">POST</span>/api/admin/login — Admin login</div>
+    </section>
+
+    <!-- 6. SERVICE LAYER -->
+    <section>
+        <h2>6. Backend – Service Layer</h2>
+        <div class="module-card">
+            <h4>CustomerService</h4>
+            <ul>
+                <li>Generates sequential Customer IDs: <code>CUST0001</code>, <code>CUST0002</code>…</li>
+                <li>BCrypt-encodes passwords on registration and profile update</li>
+                <li>Validates login by comparing raw password with stored hash</li>
+                <li>Checks email uniqueness before saving</li>
+            </ul>
+        </div>
+        <div class="module-card">
+            <h4>AdminService</h4>
+            <ul>
+                <li>On startup, auto-detects if admin password is plain text and encodes it with BCrypt</li>
+                <li>Validates admin login credentials</li>
+            </ul>
+        </div>
+        <div class="module-card">
+            <h4>CartService</h4>
+            <ul>
+                <li>Creates a cart entry for a customer if one doesn't exist</li>
+                <li>Validates product availability and max quantity (10 per item)</li>
+                <li>Prevents adding out-of-stock products</li>
+            </ul>
+        </div>
+        <div class="module-card">
+            <h4>PaymentService</h4>
+            <ul>
+                <li>Generates unique <code>ORD{timestamp}</code> order ID and <code>TXN{uuid}</code> transaction ID</li>
+                <li>Saves order, order items, decreases product stock, creates invoice, and clears cart — all in one
+                    transaction</li>
+                <li>Copies product snapshot (name, price, category) into ORDER_ITEMS so historical data is preserved
+                </li>
+            </ul>
+        </div>
+        <div class="module-card">
+            <h4>FeedbackService</h4>
+            <ul>
+                <li>Only allows feedback for <strong>Delivered</strong> orders</li>
+                <li>Prevents duplicate feedback (one per order per customer)</li>
+                <li>Validates order ownership before saving</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 7. FRONTEND – CUSTOMER MODULES -->
+    <section>
+        <h2>7. Frontend – Customer Modules</h2>
+
+        <h3>Registration (<code>/register</code>)</h3>
+        <p>Full registration form with 11 fields. Country → State → Zip Code are cascaded dropdowns.</p>
+        <ul class="validation-list">
+            <li>Name required, max 50 characters</li>
+            <li>Valid email format, must be unique</li>
+            <li>Phone number must not start with 0</li>
+            <li>Password: min 10 chars, 1 uppercase, 1 number</li>
+            <li>Confirm password must match</li>
+        </ul>
+
+        <h3>Login (<code>/login</code>)</h3>
+        <p>Login using <strong>Customer ID</strong> (e.g. <code>CUST0001</code>) and <strong>Password</strong>. On
+            success, customer data is stored in <code>sessionStorage</code>. Protected by <code>AuthGuard</code>.</p>
+
+        <h3>Home — Product Browsing (<code>/home</code>)</h3>
+        <p>Responsive product grid showing all active products. Each card shows the real product image, name, category,
+            price, stock and an "Add to Cart" button.</p>
+        <ul>
+            <li>Search by product name or ID</li>
+            <li>Filter by category (dynamically loaded)</li>
+            <li>Out-of-stock products show "❌ Product not available"</li>
+            <li>Image fallback: if image fails to load, shows category emoji</li>
+        </ul>
+
+        <h3>My Cart (<code>/cart</code>)</h3>
+        <p>Shows all items currently in the cart with quantity control.</p>
+        <ul>
+            <li><strong>Update</strong> button — saves new quantity</li>
+            <li><strong>Remove</strong> button — deletes item from cart</li>
+            <li>Cart summary shows total price and item count</li>
+            <li>Checkout button navigates to payment with cart data passed via router state</li>
+        </ul>
+
+        <h3>Payment (<code>/payment</code>)</h3>
+        <p>Two payment modes available:</p>
+        <table>
+            <tr>
+                <th>Mode</th>
+                <th>Fields Required</th>
+                <th>Validation</th>
+            </tr>
+            <tr>
+                <td>Credit Card</td>
+                <td>Card Number, Holder Name, Expiry, CVV</td>
+                <td>16-digit card, min 2 chars name, MM/YY expiry, 4-digit CVV</td>
+            </tr>
+            <tr>
+                <td>UPI</td>
+                <td>UPI ID</td>
+                <td>Non-empty UPI ID required</td>
+            </tr>
+        </table>
+        <p>On success: shows Transaction ID, Order ID, Amount Paid. Option to download a text invoice.</p>
+
+        <h3>My Orders (<code>/my-orders</code>)</h3>
+        <p>Lists all orders with status badges (Confirmed, Shipped, Delivered, Cancelled). Shows order items, total
+            price and arriving date. Provides navigation to cancel or give feedback.</p>
+
+        <h3>Add Feedback (<code>/add-feedback/:orderId</code>)</h3>
+        <p>Available only for Delivered orders. Customers rate 1–5 stars and write a review. Duplicate feedback for same
+            order is rejected.</p>
+
+        <h3>Profile (<code>/profile</code>)</h3>
+        <p>View and edit customer details. Password can be changed (re-encoded with BCrypt on backend). Phone and email
+            validations apply.</p>
+    </section>
+
+    <!-- 8. FRONTEND – ADMIN MODULES -->
+    <section>
+        <h2>8. Frontend – Admin Modules</h2>
+
+        <h3>Admin Login (<code>/admin/login</code>)</h3>
+        <p>Username + Password. Default credentials: <code>Admin / Admin@1234</code>. Session stored in
+            <code>sessionStorage</code> and protected by <code>AdminGuard</code>.</p>
+
+        <h3>Admin Dashboard (<code>/admin/home</code>)</h3>
+        <p>Product card grid identical in layout to the customer home, but showing all products including inactive ones.
+            Admins can search and filter by category.</p>
+
+        <h3>Add Product (<code>/admin/add-product</code>)</h3>
+        <p>Form to add new products with name, image path, price, category, description, quantity and status.</p>
+
+        <h3>Update Product (<code>/admin/update-product</code>)</h3>
+        <p>Search by product ID or name. Edit all fields of a product and save changes.</p>
+
+        <h3>View All Products (<code>/admin/view-products</code>)</h3>
+        <p>Paginated table (10 per page) with ID, Image thumbnail, Name, Price, Category, Description, Qty, Status, and
+            Deleted flag. Filter by ID, name, category, max price. CSV download available.</p>
+
+        <h3>View All Customers (<code>/admin/view-customers</code>)</h3>
+        <p>Table of all registered customers with ID, name, email, phone, city, country and registration date.</p>
+
+        <h3>View All Orders (<code>/admin/orders</code>)</h3>
+        <p>Searchable and filterable order table showing all customers' orders with status badges.</p>
+
+        <h3>Change Order Status (<code>/admin/cancel-order</code>)</h3>
+        <p>Admin can update any order's status: Confirmed → Shipped → Delivered → Cancelled.</p>
+
+        <h3>View Feedback (<code>/admin/feedback</code>)</h3>
+        <p>Shows all customer reviews. Filter by rating (1–5 stars) or search by order ID / customer / description.
+            Displays star rating, review text, customer name and date.</p>
+
+        <h3>Delete Product (<code>/admin/delete-product</code>)</h3>
+        <p>Soft-delete a product by ID. Sets <code>is_deleted = TRUE</code>. Product no longer appears to customers but
+            is retained in database for historical order records.</p>
+    </section>
+
+    <!-- 9. SECURITY & VALIDATION -->
+    <section>
+        <h2>9. Security &amp; Validation</h2>
+
+        <h3>Password Security</h3>
+        <ul>
+            <li>All passwords stored as BCrypt hashes (<code>$2a$10$...</code>)</li>
+            <li>Never stored or transmitted in plain text</li>
+            <li>Password policy: minimum 10 characters, at least 1 uppercase letter, at least 1 number</li>
+            <li>Admin password is auto-encoded on first startup via <code>AdminService</code></li>
+        </ul>
+
+        <h3>Route Guards (Frontend)</h3>
+        <table>
+            <tr>
+                <th>Guard</th>
+                <th>Protects</th>
+                <th>Behaviour</th>
+            </tr>
+            <tr>
+                <td><code>AuthGuard</code></td>
+                <td>All <code>/home</code>, <code>/cart</code>, <code>/payment</code>… routes</td>
+                <td>Redirects to <code>/login</code> if not logged in</td>
+            </tr>
+            <tr>
+                <td><code>AdminGuard</code></td>
+                <td>All <code>/admin/*</code> routes</td>
+                <td>Redirects to <code>/admin/login</code> if not admin</td>
+            </tr>
+        </table>
+
+        <h3>API Validation (Backend)</h3>
+        <ul class="validation-list">
+            <li>Customer registration: name length, valid email, unique email, phone format, password complexity</li>
+            <li>Payment: card number ≥ 16 digits, holder name ≥ 2 chars, MM/YY expiry, 4-digit CVV</li>
+            <li>Cart: max 10 quantity per item, stock availability check</li>
+            <li>Feedback: only for Delivered orders, one per order per customer</li>
+            <li>All API responses wrapped in <code>ApiResponse&lt;T&gt;</code> with <code>success</code>,
+                <code>message</code>, <code>data</code></li>
+        </ul>
+
+        <h3>CORS Configuration</h3>
+        <p>Backend allows requests from <code>http://localhost:4200</code> using Spring's <code>@CrossOrigin</code>
+            annotation on all controllers.</p>
+    </section>
+
+    <!-- 10. USER FLOW -->
+    <section>
+        <h2>10. User Flow Walkthrough</h2>
+
+        <h3>Customer Journey</h3>
+        <div class="flow-step">
+            <div class="step-num">1</div>
+            <div class="content">
+                <h4>Register</h4>
+                <p>Fill form at <code>/register</code>. Customer ID auto-generated (CUST0001, CUST0002…). Password
+                    BCrypt-encoded and saved.</p>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-num">2</div>
+            <div class="content">
+                <h4>Login</h4>
+                <p>Enter Customer ID and password at <code>/login</code>. Session stored in <code>sessionStorage</code>.
+                </p>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-num">3</div>
+            <div class="content">
+                <h4>Browse Products</h4>
+                <p>Home page shows product grid with real images. Search or filter by category. Out-of-stock products
+                    disabled.</p>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-num">4</div>
+            <div class="content">
+                <h4>Add to Cart</h4>
+                <p>Click "Add to Cart". Backend creates a cart for the customer if none exists, then adds the item.</p>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-num">5</div>
+            <div class="content">
+                <h4>Review Cart</h4>
+                <p>View <code>/cart</code>. Update quantities with the Update button or remove items. See cart total.
+                </p>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-num">6</div>
+            <div class="content">
+                <h4>Payment</h4>
+                <p>Choose Credit Card or UPI. Fill details. On success: order created, stock reduced, cart cleared,
+                    invoice generated.</p>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-num">7</div>
+            <div class="content">
+                <h4>View Orders</h4>
+                <p>See all placed orders at <code>/my-orders</code> with status and arriving date. Download invoice or
+                    cancel order.</p>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-num">8</div>
+            <div class="content">
+                <h4>Give Feedback</h4>
+                <p>After order is marked Delivered, submit a 1–5 star rating and review at
+                    <code>/add-feedback/:orderId</code>.</p>
+            </div>
+        </div>
+
+        <h3>Admin Journey</h3>
+        <div class="flow-step">
+            <div class="step-num">1</div>
+            <div class="content">
+                <h4>Admin Login</h4>
+                <p>Login at <code>/admin/login</code> with username <code>Admin</code> and password
+                    <code>Admin@1234</code>.</p>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-num">2</div>
+            <div class="content">
+                <h4>Manage Products</h4>
+                <p>Add new products, update existing ones, soft-delete discontinued products. All visible in the product
+                    table with image thumbnails.</p>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-num">3</div>
+            <div class="content">
+                <h4>Manage Orders</h4>
+                <p>View all orders and change status (Confirmed → Shipped → Delivered). Delivered status unlocks
+                    customer feedback.</p>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-num">4</div>
+            <div class="content">
+                <h4>Monitor Customers &amp; Feedback</h4>
+                <p>View all registered customers. Read and filter all customer feedback reviews with star ratings.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. HOW TO RUN -->
+    <section>
+        <h2>11. How to Run the Project</h2>
+
+        <h3>Prerequisites</h3>
+        <ul>
+            <li>Java 17+ installed</li>
+            <li>Maven installed (or use <code>mvnw</code> wrapper)</li>
+            <li>Node.js 18+ and Angular CLI 17 installed</li>
+        </ul>
+
+        <h3>Step 1 – Start the Backend</h3>
+        <div class="api-block">
+            cd ecommerce-backend
+            mvn spring-boot:run
+            # Server starts at http://localhost:8080
+            # H2 Console: http://localhost:8080/h2-console
+        </div>
+
+        <h3>Step 2 – Start the Frontend</h3>
+        <div class="api-block">
+            cd ecommerce-frontend
+            npm install
+            ng serve
+            # App available at http://localhost:4200
+        </div>
+
+        <h3>Step 3 – Access H2 Console (Optional)</h3>
+        <div class="api-block">
+            URL: http://localhost:8080/h2-console
+            JDBC URL: jdbc:h2:file:./data/ecommercedb
+            Username: sa
+            Password: (leave blank)
+        </div>
+
+        <h3>Reset Database (Clean Slate)</h3>
+        <div class="api-block">
+            # Stop backend first, then delete:
+            ecommerce-backend/data/ecommercedb.mv.db
+            ecommerce-backend/data/ecommercedb.lock.db
+            # Restart backend — schema + seed data recreated automatically
+        </div>
+
+        <h3>Default Credentials</h3>
+        <table>
+            <tr>
+                <th>Role</th>
+                <th>Username / ID</th>
+                <th>Password</th>
+            </tr>
+            <tr>
+                <td>Admin</td>
+                <td>Admin</td>
+                <td>Admin@1234</td>
+            </tr>
+            <tr>
+                <td>Customer</td>
+                <td>Register to get CUST000X</td>
+                <td>Min 10 chars, 1 upper, 1 number</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- 12. FEATURES SUMMARY -->
+    <section>
+        <h2>12. Key Features Summary</h2>
+        <table>
+            <tr>
+                <th>Feature</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>🔐 Secure Auth</td>
+                <td>BCrypt password hashing, session-based login, route guards</td>
+            </tr>
+            <tr>
+                <td>🛒 Smart Cart</td>
+                <td>Auto-created cart, stock validation, max qty limits</td>
+            </tr>
+            <tr>
+                <td>💳 Dual Payment</td>
+                <td>Credit Card (with full validation) and UPI modes</td>
+            </tr>
+            <tr>
+                <td>📦 Order Management</td>
+                <td>Auto status flow, cancellation with reason, arriving date</td>
+            </tr>
+            <tr>
+                <td>🖼️ Product Images</td>
+                <td>17 AI-generated unique product images served from Angular assets</td>
+            </tr>
+            <tr>
+                <td>⭐ Feedback System</td>
+                <td>Only for Delivered orders; 1–5 star rating with text review</td>
+            </tr>
+            <tr>
+                <td>🔢 Sequential IDs</td>
+                <td>CUST0001, ORD{timestamp}, TXN{uuid} — meaningful identifiers</td>
+            </tr>
+            <tr>
+                <td>📋 Admin Table</td>
+                <td>Paginated, filterable, downloadable as CSV</td>
+            </tr>
+            <tr>
+                <td>🗑️ Soft Delete</td>
+                <td>Products marked deleted but retained for historical orders</td>
+            </tr>
+            <tr>
+                <td>📱 Responsive UI</td>
+                <td>Dark-mode design, Flexbox/Grid layouts, works on all screen sizes</td>
+            </tr>
+            <tr>
+                <td>💬 View Feedback</td>
+                <td>Admin can filter reviews by rating and search by keyword</td>
+            </tr>
+            <tr>
+                <td>🧾 Invoice Download</td>
+                <td>Text invoice downloadable after successful payment</td>
+            </tr>
+            <tr>
+                <td>♻️ Persistent DB</td>
+                <td>H2 file-based DB retains all data across server restarts</td>
+            </tr>
+            <tr>
+                <td>🌐 GitHub</td>
+                <td>Full codebase at github.com/Praveenarumugam07/case-study-final</td>
+            </tr>
+        </table>
+
+        <div class="highlight" style="margin-top:30px;text-align:center;">
+            <strong>🎉 EShopX — A Complete, Production-Ready E-Commerce Case Study</strong><br>
+            <span style="color:#718096;font-size:13px;">Built with Spring Boot 3 · Angular 17 · H2 · JDBC · BCrypt ·
+                REST API</span>
+        </div>
+    </section>
+
+    <div style="background:#1a1a2e;color:#718096;text-align:center;padding:30px;font-size:12px;">
+        EShopX Project Documentation &nbsp;|&nbsp; Generated February 2026 &nbsp;|&nbsp; Praveenarumugam07
+    </div>
+
+</body>
+
+</html>
