@@ -5,8 +5,8 @@ import { AuthService } from '../../../services/auth.service';
 import { CartItem, Invoice } from '../../../models/models';
 
 @Component({
-    selector: 'app-payment',
-    template: `
+  selector: 'app-payment',
+  template: `
     <app-navbar></app-navbar>
     <div class="page-container">
       <h1 class="page-title">Payment</h1>
@@ -75,7 +75,7 @@ import { CartItem, Invoice } from '../../../models/models';
                 <input type="text" class="form-control" [(ngModel)]="cardNumber" maxlength="19" placeholder="1234 5678 9012 3456">
               </div>
               <div class="form-group">
-                <label>Card Holder Name (min 10 chars)</label>
+                <label>Card Holder Name (min 2 chars)</label>
                 <input type="text" class="form-control" [(ngModel)]="cardHolderName" placeholder="Enter full name as on card">
               </div>
               <div class="two-col-layout" style="gap:12px">
@@ -111,63 +111,63 @@ import { CartItem, Invoice } from '../../../models/models';
   `
 })
 export class PaymentComponent implements OnInit {
-    cartItems: CartItem[] = [];
-    totalPrice = 0;
-    customerId = '';
-    paymentMode = 'Credit Card';
-    cardNumber = '';
-    cardHolderName = '';
-    expiryDate = '';
-    cvvCode = '';
-    upiId = '';
-    errorMsg = '';
-    loading = false;
-    paymentSuccess = false;
-    invoice: Invoice | null = null;
+  cartItems: CartItem[] = [];
+  totalPrice = 0;
+  customerId = '';
+  paymentMode = 'Credit Card';
+  cardNumber = '';
+  cardHolderName = '';
+  expiryDate = '';
+  cvvCode = '';
+  upiId = '';
+  errorMsg = '';
+  loading = false;
+  paymentSuccess = false;
+  invoice: Invoice | null = null;
 
-    constructor(private paymentService: PaymentService, private authService: AuthService, private router: Router) {
-        const state = this.router.getCurrentNavigation()?.extras?.state as any;
-        if (state) { this.cartItems = state.cartItems || []; this.totalPrice = state.totalPrice || 0; }
-    }
+  constructor(private paymentService: PaymentService, private authService: AuthService, private router: Router) {
+    const state = this.router.getCurrentNavigation()?.extras?.state as any;
+    if (state) { this.cartItems = state.cartItems || []; this.totalPrice = state.totalPrice || 0; }
+  }
 
-    ngOnInit() {
-        const customer = this.authService.getCustomer();
-        if (customer) this.customerId = customer.customerId;
-        if (this.cartItems.length === 0) this.router.navigate(['/cart']);
-    }
+  ngOnInit() {
+    const customer = this.authService.getCustomer();
+    if (customer) this.customerId = customer.customerId;
+    if (this.cartItems.length === 0) this.router.navigate(['/cart']);
+  }
 
-    makePayment() {
-        this.errorMsg = '';
-        const request: any = { customerId: this.customerId, paymentMode: this.paymentMode, totalAmount: this.totalPrice, cartItems: this.cartItems };
-        if (this.paymentMode === 'Credit Card') {
-            request.cardNumber = this.cardNumber.replace(/\s/g, '');
-            request.cardHolderName = this.cardHolderName;
-            request.expiryDate = this.expiryDate;
-            request.cvvCode = this.cvvCode;
-        } else { request.upiId = this.upiId; }
-        this.loading = true;
-        this.paymentService.processPayment(request).subscribe({
-            next: res => {
-                this.loading = false;
-                if (res.success) {
-                    this.paymentSuccess = true;
-                    this.paymentService.getInvoice(res.data.orderId).subscribe(inv => { this.invoice = inv.data || null; });
-                } else { this.errorMsg = res.message; }
-            },
-            error: err => { this.loading = false; this.errorMsg = err?.error?.message || 'Payment failed. Please try again.'; }
-        });
-    }
+  makePayment() {
+    this.errorMsg = '';
+    const request: any = { customerId: this.customerId, paymentMode: this.paymentMode, totalAmount: this.totalPrice, cartItems: this.cartItems };
+    if (this.paymentMode === 'Credit Card') {
+      request.cardNumber = this.cardNumber.replace(/\s/g, '');
+      request.cardHolderName = this.cardHolderName;
+      request.expiryDate = this.expiryDate;
+      request.cvvCode = this.cvvCode;
+    } else { request.upiId = this.upiId; }
+    this.loading = true;
+    this.paymentService.processPayment(request).subscribe({
+      next: res => {
+        this.loading = false;
+        if (res.success) {
+          this.paymentSuccess = true;
+          this.paymentService.getInvoice(res.data.orderId).subscribe(inv => { this.invoice = inv.data || null; });
+        } else { this.errorMsg = res.message; }
+      },
+      error: err => { this.loading = false; this.errorMsg = err?.error?.message || 'Payment failed. Please try again.'; }
+    });
+  }
 
-    downloadInvoice() {
-        if (!this.invoice) return;
-        const content = `ESHOPX INVOICE\n\nTransaction ID: ${this.invoice.transactionId}\nOrder ID: ${this.invoice.orderId}\nCustomer ID: ${this.invoice.customerId}\nTotal Amount: ₹${this.invoice.totalAmount}\nPayment Mode: ${this.invoice.paymentMode}\nTimestamp: ${this.invoice.paymentTimestamp}`;
-        const blob = new Blob([content], { type: 'text/plain' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = `Invoice_${this.invoice.orderId}.txt`;
-        link.click();
-    }
+  downloadInvoice() {
+    if (!this.invoice) return;
+    const content = `ESHOPX INVOICE\n\nTransaction ID: ${this.invoice.transactionId}\nOrder ID: ${this.invoice.orderId}\nCustomer ID: ${this.invoice.customerId}\nTotal Amount: ₹${this.invoice.totalAmount}\nPayment Mode: ${this.invoice.paymentMode}\nTimestamp: ${this.invoice.paymentTimestamp}`;
+    const blob = new Blob([content], { type: 'text/plain' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `Invoice_${this.invoice.orderId}.txt`;
+    link.click();
+  }
 
-    goToOrders() { this.router.navigate(['/my-orders']); }
-    goToCart() { this.router.navigate(['/cart']); }
+  goToOrders() { this.router.navigate(['/my-orders']); }
+  goToCart() { this.router.navigate(['/cart']); }
 }

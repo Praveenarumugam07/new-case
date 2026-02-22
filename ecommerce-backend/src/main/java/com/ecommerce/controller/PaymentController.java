@@ -30,8 +30,8 @@ public class PaymentController {
         if ("Credit Card".equalsIgnoreCase(request.getPaymentMode())) {
             if (request.getCardNumber() == null || request.getCardNumber().length() < 16)
                 return ResponseEntity.badRequest().body(ApiResponse.error("Card Number must be at least 16 digits"));
-            if (request.getCardHolderName() == null || request.getCardHolderName().length() < 10)
-                return ResponseEntity.badRequest().body(ApiResponse.error("Card Holder Name must be at least 10 characters"));
+            if (request.getCardHolderName() == null || request.getCardHolderName().length() < 2)
+                return ResponseEntity.badRequest().body(ApiResponse.error("Card Holder Name must be at least 2 characters"));
             if (request.getExpiryDate() == null || !request.getExpiryDate().matches("^(0[1-9]|1[0-2])/[0-9]{2}$"))
                 return ResponseEntity.badRequest().body(ApiResponse.error("Expiry Date must be in MM/YY format"));
             if (request.getCvvCode() == null || !request.getCvvCode().matches("^[0-9]{4}$"))
