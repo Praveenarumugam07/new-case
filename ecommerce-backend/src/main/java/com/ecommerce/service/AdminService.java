@@ -25,14 +25,19 @@ public class AdminService {
      */
     @PostConstruct
     public void encodeAdminPasswordsIfNeeded() {
-        Optional<Admin> adminOpt = adminRepository.findById("ADMIN001");
-        if (adminOpt.isPresent()) {
-            Admin admin = adminOpt.get();
-            String storedPassword = admin.getPassword();
-            if (!storedPassword.startsWith("$2a$") && !storedPassword.startsWith("$2b$")) {
-                String encoded = passwordEncoder.encode(storedPassword);
-                adminRepository.updatePassword(admin.getAdminId(), encoded);
+        try {
+            Optional<Admin> adminOpt = adminRepository.findById("ADMIN001");
+            if (adminOpt.isPresent()) {
+                Admin admin = adminOpt.get();
+                String storedPassword = admin.getPassword();
+                if (!storedPassword.startsWith("$2a$") && !storedPassword.startsWith("$2b$")) {
+                    String encoded = passwordEncoder.encode(storedPassword);
+                    adminRepository.updatePassword(admin.getAdminId(), encoded);
+                }
             }
+        } catch (Exception e) {
+            // Table may not exist yet on very first boot — safe to ignore,
+            // data.sql will insert the plain password and next restart will encode it
         }
     }
 

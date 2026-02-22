@@ -4,6 +4,7 @@
 ecommerce-backend/target/
 ecommerce-backend/.mvn/
 ecommerce-backend/*.log
+ecommerce-backend/data/
 
 # ========================
 # Angular / Node

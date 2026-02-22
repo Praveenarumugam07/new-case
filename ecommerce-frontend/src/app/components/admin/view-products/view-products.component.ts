@@ -3,8 +3,8 @@ import { ProductService } from '../../../services/product.service';
 import { Product } from '../../../models/models';
 
 @Component({
-    selector: 'app-view-products',
-    template: `
+  selector: 'app-view-products',
+  template: `
     <app-admin-navbar></app-admin-navbar>
     <div class="page-container">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:12px">
@@ -32,12 +32,17 @@ import { Product } from '../../../models/models';
         <table>
           <thead>
             <tr>
-              <th>Product ID</th><th>Name</th><th>Price</th><th>Category</th><th>Description</th><th>Qty</th><th>Status</th><th>Deleted</th>
+              <th>Product ID</th><th>Image</th><th>Name</th><th>Price</th><th>Category</th><th>Description</th><th>Qty</th><th>Status</th><th>Deleted</th>
             </tr>
           </thead>
           <tbody>
             <tr *ngFor="let p of paginatedProducts">
               <td>#{{p.productId}}</td>
+              <td>
+                <img [src]="p.productImage" [alt]="p.productName"
+                  style="width:50px;height:50px;object-fit:cover;border-radius:8px;background:#1a1a2e;"
+                  (error)="onImgError($event)">
+              </td>
               <td>{{p.productName}}</td>
               <td>₹{{p.productPrice | number:'1.2-2'}}</td>
               <td>{{p.productCategory}}</td>
@@ -62,57 +67,63 @@ import { Product } from '../../../models/models';
   `
 })
 export class ViewProductsComponent implements OnInit {
-    products: Product[] = [];
-    filteredProducts: Product[] = [];
-    filters: any = { id: '', name: '', category: '', maxPrice: null };
-    currentPage = 1;
-    pageSize = 10;
-    loading = true;
+  products: Product[] = [];
+  filteredProducts: Product[] = [];
+  filters: any = { id: '', name: '', category: '', maxPrice: null };
+  currentPage = 1;
+  pageSize = 10;
+  loading = true;
 
-    get totalPages() { return Math.ceil(this.filteredProducts.length / this.pageSize); }
-    get paginatedProducts() { return this.filteredProducts.slice((this.currentPage - 1) * this.pageSize, this.currentPage * this.pageSize); }
+  get totalPages() { return Math.ceil(this.filteredProducts.length / this.pageSize); }
+  get paginatedProducts() { return this.filteredProducts.slice((this.currentPage - 1) * this.pageSize, this.currentPage * this.pageSize); }
 
-    constructor(private productService: ProductService) { }
+  constructor(private productService: ProductService) { }
 
-    ngOnInit() { this.loadProducts(); }
+  ngOnInit() { this.loadProducts(); }
 
-    loadProducts() {
-        this.loading = true;
-        this.productService.getAllAdmin().subscribe({
-            next: res => { this.loading = false; this.products = res.data || []; this.filteredProducts = [...this.products]; },
-            error: () => { this.loading = false; }
-        });
-    }
+  loadProducts() {
+    this.loading = true;
+    this.productService.getAllAdmin().subscribe({
+      next: res => { this.loading = false; this.products = res.data || []; this.filteredProducts = [...this.products]; },
+      error: () => { this.loading = false; }
+    });
+  }
 
-    applyFilters() {
-        this.currentPage = 1;
-        this.filteredProducts = this.products.filter(p => {
-            const matchId = !this.filters.id || p.productId?.toString().includes(this.filters.id);
-            const matchName = !this.filters.name || p.productName.toLowerCase().includes(this.filters.name.toLowerCase());
-            const matchCat = !this.filters.category || p.productCategory.toLowerCase().includes(this.filters.category.toLowerCase());
-            const matchPrice = !this.filters.maxPrice || p.productPrice <= this.filters.maxPrice;
-            return matchId && matchName && matchCat && matchPrice;
-        });
-    }
+  applyFilters() {
+    this.currentPage = 1;
+    this.filteredProducts = this.products.filter(p => {
+      const matchId = !this.filters.id || p.productId?.toString().includes(this.filters.id);
+      const matchName = !this.filters.name || p.productName.toLowerCase().includes(this.filters.name.toLowerCase());
+      const matchCat = !this.filters.category || p.productCategory.toLowerCase().includes(this.filters.category.toLowerCase());
+      const matchPrice = !this.filters.maxPrice || p.productPrice <= this.filters.maxPrice;
+      return matchId && matchName && matchCat && matchPrice;
+    });
+  }
 
-    clearFilters() { this.filters = { id: '', name: '', category: '', maxPrice: null }; this.filteredProducts = [...this.products]; }
+  clearFilters() { this.filters = { id: '', name: '', category: '', maxPrice: null }; this.filteredProducts = [...this.products]; }
 
-    getPages(): number[] {
-        const pages: number[] = [];
-        const start = Math.max(1, this.currentPage - 2);
-        const end = Math.min(this.totalPages, this.currentPage + 2);
-        for (let i = start; i <= end; i++) pages.push(i);
-        return pages;
-    }
+  getPages(): number[] {
+    const pages: number[] = [];
+    const start = Math.max(1, this.currentPage - 2);
+    const end = Math.min(this.totalPages, this.currentPage + 2);
+    for (let i = start; i <= end; i++) pages.push(i);
+    return pages;
+  }
 
-    downloadExcel() {
-        const csv = ['Product ID,Name,Price,Category,Description,Quantity,Status,Deleted',
-            ...this.filteredProducts.map(p => `${p.productId},${p.productName},${p.productPrice},${p.productCategory},"${p.productDescription}",${p.quantityAvailable},${p.productStatus},${p.isDeleted}`)
-        ].join('\n');
-        const blob = new Blob([csv], { type: 'text/csv' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = 'products.csv';
-        link.click();
-    }
+  downloadExcel() {
+    const csv = ['Product ID,Name,Price,Category,Description,Quantity,Status,Deleted',
+      ...this.filteredProducts.map(p =>
+        `${p.productId},${p.productName},${p.productPrice},${p.productCategory},"${p.productDescription}",${p.quantityAvailable},${p.productStatus},${p.isDeleted}`)
+    ].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'products.csv';
+    link.click();
+  }
+
+  onImgError(event: any) {
+    const el = event.target as HTMLImageElement;
+    el.style.display = 'none';
+  }
 }

@@ -6,8 +6,8 @@ import { AuthService } from '../../../services/auth.service';
 import { Product } from '../../../models/models';
 
 @Component({
-    selector: 'app-home',
-    template: `
+  selector: 'app-home',
+  template: `
     <app-navbar></app-navbar>
     <div class="page-container">
       <div style="margin-bottom:32px">
@@ -33,8 +33,13 @@ import { Product } from '../../../models/models';
 
       <div class="products-grid" *ngIf="!loading">
         <div class="product-card" *ngFor="let product of filteredProducts">
-          <div class="product-image">
-            <span>{{getCategoryEmoji(product.productCategory)}}</span>
+          <div class="product-image" style="padding:0;overflow:hidden;background:#1a1a2e;">
+            <img
+              [src]="product.productImage"
+              [alt]="product.productName"
+              (error)="onImgError($event, product.productCategory)"
+              style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px 12px 0 0;"
+            >
           </div>
           <div class="product-info">
             <div class="product-category">{{product.productCategory}}</div>
@@ -62,71 +67,84 @@ import { Product } from '../../../models/models';
   `
 })
 export class HomeComponent implements OnInit {
-    products: Product[] = [];
-    filteredProducts: Product[] = [];
-    categories: string[] = [];
-    searchTerm = '';
-    selectedCategory = '';
-    addedMsg = '';
-    errorMsg = '';
-    loading = true;
-    customerId = '';
+  products: Product[] = [];
+  filteredProducts: Product[] = [];
+  categories: string[] = [];
+  searchTerm = '';
+  selectedCategory = '';
+  addedMsg = '';
+  errorMsg = '';
+  loading = true;
+  customerId = '';
 
-    constructor(private productService: ProductService, private cartService: CartService,
-        private authService: AuthService, private router: Router) { }
+  constructor(private productService: ProductService, private cartService: CartService,
+    private authService: AuthService, private router: Router) { }
 
-    ngOnInit() {
-        const customer = this.authService.getCustomer();
-        if (customer) this.customerId = customer.customerId;
-        this.loadProducts();
-        this.loadCategories();
-    }
+  ngOnInit() {
+    const customer = this.authService.getCustomer();
+    if (customer) this.customerId = customer.customerId;
+    this.loadProducts();
+    this.loadCategories();
+  }
 
-    loadProducts() {
-        this.productService.getAll().subscribe({
-            next: res => {
-                this.loading = false;
-                this.products = res.data || [];
-                this.filteredProducts = [...this.products];
-            },
-            error: () => { this.loading = false; }
-        });
-    }
-
-    loadCategories() {
-        this.productService.getCategories().subscribe(res => this.categories = res.data || []);
-    }
-
-    applyFilters() {
-        this.filteredProducts = this.products.filter(p => {
-            const matchSearch = !this.searchTerm ||
-                p.productName.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-                p.productId?.toString().includes(this.searchTerm);
-            const matchCategory = !this.selectedCategory || p.productCategory === this.selectedCategory;
-            return matchSearch && matchCategory;
-        });
-    }
-
-    clearFilters() {
-        this.searchTerm = '';
-        this.selectedCategory = '';
+  loadProducts() {
+    this.productService.getAll().subscribe({
+      next: res => {
+        this.loading = false;
+        this.products = res.data || [];
         this.filteredProducts = [...this.products];
-    }
+      },
+      error: () => { this.loading = false; }
+    });
+  }
 
-    addToCart(product: Product) {
-        this.addedMsg = '';
-        this.errorMsg = '';
-        this.cartService.addToCart(this.customerId, product.productId!, 1).subscribe({
-            next: res => {
-                if (res.success) { this.addedMsg = `${product.productName} added to cart!`; setTimeout(() => this.addedMsg = '', 3000); }
-                else { this.errorMsg = res.message; setTimeout(() => this.errorMsg = '', 3000); }
-            },
-            error: err => { this.errorMsg = err?.error?.message || 'Failed to add to cart'; setTimeout(() => this.errorMsg = '', 3000); }
-        });
-    }
+  loadCategories() {
+    this.productService.getCategories().subscribe(res => this.categories = res.data || []);
+  }
 
-    getCategoryEmoji(cat: string): string {
-        const map: any = { 'Electronics': '💻', 'Fashion': '👗', 'Stationary': '📝', 'Home Decor': '🏠', 'Sports': '⚽', 'Books': '📚' };
-        return map[cat] || '🛍️';
-    }
+  applyFilters() {
+    this.filteredProducts = this.products.filter(p => {
+      const matchSearch = !this.searchTerm ||
+        p.productName.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        p.productId?.toString().includes(this.searchTerm);
+      const matchCategory = !this.selectedCategory || p.productCategory === this.selectedCategory;
+      return matchSearch && matchCategory;
+    });
+  }
+
+  clearFilters() {
+    this.searchTerm = '';
+    this.selectedCategory = '';
+    this.filteredProducts = [...this.products];
+  }
+
+  addToCart(product: Product) {
+    this.addedMsg = '';
+    this.errorMsg = '';
+    this.cartService.addToCart(this.customerId, product.productId!, 1).subscribe({
+      next: res => {
+        if (res.success) { this.addedMsg = `${product.productName} added to cart!`; setTimeout(() => this.addedMsg = '', 3000); }
+        else { this.errorMsg = res.message; setTimeout(() => this.errorMsg = '', 3000); }
+      },
+      error: err => { this.errorMsg = err?.error?.message || 'Failed to add to cart'; setTimeout(() => this.errorMsg = '', 3000); }
+    });
+  }
+
+  getCategoryEmoji(cat: string): string {
+    const map: any = { 'Electronics': '💻', 'Fashion': '👗', 'Stationary': '📝', 'Home Decor': '🏠', 'Sports': '⚽', 'Books': '📚' };
+    return map[cat] || '🛍️';
+  }
+
+  onImgError(event: any, category: string) {
+    const emoji = this.getCategoryEmoji(category);
+    const el = event.target as HTMLImageElement;
+    el.style.display = 'none';
+    const parent = el.parentElement!;
+    parent.style.display = 'flex';
+    parent.style.alignItems = 'center';
+    parent.style.justifyContent = 'center';
+    parent.style.fontSize = '64px';
+    parent.innerHTML = `<span>${emoji}</span>`;
+  }
 }
+

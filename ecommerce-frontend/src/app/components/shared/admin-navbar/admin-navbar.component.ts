@@ -3,8 +3,8 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 
 @Component({
-    selector: 'app-admin-navbar',
-    template: `
+  selector: 'app-admin-navbar',
+  template: `
     <nav class="navbar">
       <a class="navbar-brand">🛍️ EShopX Admin</a>
       <ul class="navbar-nav">
@@ -15,6 +15,7 @@ import { AuthService } from '../../../services/auth.service';
         <li><button class="nav-link" (click)="navigate('/admin/view-customers')" [class.active]="isActive('/admin/view-customers')">👥 View All Customers</button></li>
         <li><button class="nav-link" (click)="navigate('/admin/orders')" [class.active]="isActive('/admin/orders')">📦 View All Orders</button></li>
         <li><button class="nav-link" (click)="navigate('/admin/cancel-order')" [class.active]="isActive('/admin/cancel-order')">🚫 Change Status</button></li>
+        <li><button class="nav-link" (click)="navigate('/admin/feedback')" [class.active]="isActive('/admin/feedback')">💬 View Feedback</button></li>
       </ul>
       <div class="navbar-right">
         <span class="welcome-text">Welcome, <span>{{adminName}}</span></span>
@@ -24,25 +25,25 @@ import { AuthService } from '../../../services/auth.service';
   `
 })
 export class AdminNavbarComponent implements OnInit {
-    adminName = '';
+  adminName = '';
 
-    constructor(private authService: AuthService, private router: Router) { }
+  constructor(private authService: AuthService, private router: Router) { }
 
-    ngOnInit() {
-        const admin = this.authService.getAdmin();
-        if (admin) this.adminName = admin.username;
-    }
+  ngOnInit() {
+    const admin = this.authService.getAdmin();
+    if (admin) this.adminName = admin.username;
+  }
 
-    isActive(path: string): boolean {
-        return this.router.url === path;
-    }
+  isActive(path: string): boolean {
+    return this.router.url === path;
+  }
 
-    navigate(path: string) {
-        this.router.navigate([path]);
-    }
+  navigate(path: string) {
+    this.router.navigate([path]);
+  }
 
-    logout() {
-        this.authService.logoutAdmin();
-        this.router.navigate(['/admin/login']);
-    }
+  logout() {
+    this.authService.logoutAdmin();
+    this.router.navigate(['/admin/login']);
+  }
 }

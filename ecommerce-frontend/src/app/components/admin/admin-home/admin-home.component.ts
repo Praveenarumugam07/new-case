@@ -5,8 +5,8 @@ import { AuthService } from '../../../services/auth.service';
 import { Product } from '../../../models/models';
 
 @Component({
-    selector: 'app-admin-home',
-    template: `
+  selector: 'app-admin-home',
+  template: `
     <app-admin-navbar></app-admin-navbar>
     <div class="page-container">
       <h1 class="page-title">Admin Dashboard</h1>
@@ -25,8 +25,13 @@ import { Product } from '../../../models/models';
 
       <div class="products-grid">
         <div class="product-card" *ngFor="let product of filteredProducts">
-          <div class="product-image">
-            <span>{{getCategoryEmoji(product.productCategory)}}</span>
+          <div class="product-image" style="padding:0;overflow:hidden;background:#1a1a2e;">
+            <img
+              [src]="product.productImage"
+              [alt]="product.productName"
+              (error)="onImgError($event, product.productCategory)"
+              style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px 12px 0 0;"
+            >
           </div>
           <div class="product-info">
             <div class="product-category">{{product.productCategory}}</div>
@@ -50,33 +55,45 @@ import { Product } from '../../../models/models';
   `
 })
 export class AdminHomeComponent implements OnInit {
-    products: Product[] = [];
-    filteredProducts: Product[] = [];
-    categories: string[] = [];
-    searchTerm = '';
-    selectedCategory = '';
-    loading = true;
+  products: Product[] = [];
+  filteredProducts: Product[] = [];
+  categories: string[] = [];
+  searchTerm = '';
+  selectedCategory = '';
+  loading = true;
 
-    constructor(private productService: ProductService, private authService: AuthService, private router: Router) { }
+  constructor(private productService: ProductService, private authService: AuthService, private router: Router) { }
 
-    ngOnInit() {
-        this.productService.getAllAdmin().subscribe({
-            next: res => { this.loading = false; this.products = res.data || []; this.filteredProducts = [...this.products]; },
-            error: () => { this.loading = false; }
-        });
-        this.productService.getCategories().subscribe(res => this.categories = res.data || []);
-    }
+  ngOnInit() {
+    this.productService.getAllAdmin().subscribe({
+      next: res => { this.loading = false; this.products = res.data || []; this.filteredProducts = [...this.products]; },
+      error: () => { this.loading = false; }
+    });
+    this.productService.getCategories().subscribe(res => this.categories = res.data || []);
+  }
 
-    applyFilters() {
-        this.filteredProducts = this.products.filter(p => {
-            const matchSearch = !this.searchTerm || p.productName.toLowerCase().includes(this.searchTerm.toLowerCase());
-            const matchCat = !this.selectedCategory || p.productCategory === this.selectedCategory;
-            return matchSearch && matchCat;
-        });
-    }
+  applyFilters() {
+    this.filteredProducts = this.products.filter(p => {
+      const matchSearch = !this.searchTerm || p.productName.toLowerCase().includes(this.searchTerm.toLowerCase());
+      const matchCat = !this.selectedCategory || p.productCategory === this.selectedCategory;
+      return matchSearch && matchCat;
+    });
+  }
 
-    getCategoryEmoji(cat: string): string {
-        const map: any = { 'Electronics': '💻', 'Fashion': '👗', 'Stationary': '📝', 'Home Decor': '🏠' };
-        return map[cat] || '🛍️';
-    }
+  getCategoryEmoji(cat: string): string {
+    const map: any = { 'Electronics': '💻', 'Fashion': '👗', 'Stationary': '📝', 'Home Decor': '🏠', 'Sports': '⚽', 'Books': '📚' };
+    return map[cat] || '🛍️';
+  }
+
+  onImgError(event: any, category: string) {
+    const emoji = this.getCategoryEmoji(category);
+    const el = event.target as HTMLImageElement;
+    el.style.display = 'none';
+    const parent = el.parentElement!;
+    parent.style.display = 'flex';
+    parent.style.alignItems = 'center';
+    parent.style.justifyContent = 'center';
+    parent.style.fontSize = '64px';
+    parent.innerHTML = `<span>${emoji}</span>`;
+  }
 }

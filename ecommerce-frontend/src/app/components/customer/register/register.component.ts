@@ -3,8 +3,8 @@ import { Router } from '@angular/router';
 import { CustomerService } from '../../../services/customer.service';
 
 @Component({
-    selector: 'app-register',
-    template: `
+  selector: 'app-register',
+  template: `
     <div class="auth-container" style="align-items:flex-start;padding:40px 0;overflow-y:auto;min-height:100vh;">
       <div class="auth-card" style="max-width:600px;margin:auto">
         <div class="text-center mb-24">
@@ -13,12 +13,22 @@ import { CustomerService } from '../../../services/customer.service';
           <p class="auth-subtitle">Join EShopX and start shopping!</p>
         </div>
 
-        <div *ngIf="successData" class="alert alert-success">
-          ✅ {{successMsg}}<br>
-          <strong>Customer ID:</strong> {{successData.customerId}}<br>
-          <strong>Name:</strong> {{successData.name}}<br>
-          <strong>Email:</strong> {{successData.email}}<br>
-          <br><small>Redirecting to login...</small>
+        <div *ngIf="successData" style="
+            background: rgba(72,187,120,0.12);
+            border: 1px solid rgba(72,187,120,0.4);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            color: #48bb78;
+            word-break: break-word;
+          ">
+          <div style="font-size:18px; font-weight:700; margin-bottom:12px;">✅ Registration Successful!</div>
+          <div style="display:grid; gap:8px; font-size:14px;">
+            <div><span style="color:#a0aec0;">Customer ID:</span> <strong>{{successData.customerId}}</strong></div>
+            <div><span style="color:#a0aec0;">Name:</span> <strong>{{successData.name}}</strong></div>
+            <div><span style="color:#a0aec0;">Email:</span> <strong>{{successData.email}}</strong></div>
+          </div>
+          <div style="margin-top:12px; font-size:13px; color:#a0aec0;">⏳ Redirecting to login page...</div>
         </div>
         <div *ngIf="errorMsg" class="alert alert-error">❌ {{errorMsg}}</div>
 
@@ -97,84 +107,95 @@ import { CustomerService } from '../../../services/customer.service';
   `
 })
 export class RegisterComponent {
-    form: any = { name: '', country: '', state: '', city: '', address1: '', address2: '', zipCode: '', phoneNumber: '', email: '', password: '' };
-    confirmPassword = '';
-    errorMsg = '';
-    successMsg = '';
-    successData: any = null;
-    loading = false;
+  form: any = {
+    name: 'Test User',
+    country: 'India',
+    state: 'Tamil Nadu',
+    city: 'Chennai',
+    address1: 'No. 1, Test Street',
+    address2: 'Apt 101',
+    zipCode: '600001',
+    phoneNumber: '+919876543210',
+    email: 'testuser@eshopx.com',
+    password: 'TestUser@1234'
+  };
+  confirmPassword = 'TestUser@1234';
+  errorMsg = '';
+  successMsg = '';
+  successData: any = null;
+  loading = false;
 
-    countries = ['India', 'United States', 'United Kingdom', 'Canada', 'Australia', 'Germany', 'France'];
-    states: string[] = [];
-    zipCodes: string[] = [];
+  countries = ['India', 'United States', 'United Kingdom', 'Canada', 'Australia', 'Germany', 'France'];
+  states: string[] = ['Tamil Nadu', 'Maharashtra', 'Karnataka', 'Delhi', 'Gujarat', 'Rajasthan', 'Uttar Pradesh', 'West Bengal'];
+  zipCodes: string[] = ['600001', '600002', '600010', '630001', '641001'];
 
-    stateMap: any = {
-        'India': ['Tamil Nadu', 'Maharashtra', 'Karnataka', 'Delhi', 'Gujarat', 'Rajasthan', 'Uttar Pradesh', 'West Bengal'],
-        'United States': ['California', 'New York', 'Texas', 'Florida', 'Illinois', 'Washington'],
-        'United Kingdom': ['England', 'Scotland', 'Wales', 'Northern Ireland'],
-        'Canada': ['Ontario', 'Quebec', 'British Columbia', 'Alberta'],
-        'Australia': ['New South Wales', 'Victoria', 'Queensland', 'Western Australia'],
-        'Germany': ['Bavaria', 'Baden-Württemberg', 'North Rhine-Westphalia'],
-        'France': ['Île-de-France', 'Provence-Alpes-Côte d\'Azur', 'Normandy']
-    };
+  stateMap: any = {
+    'India': ['Tamil Nadu', 'Maharashtra', 'Karnataka', 'Delhi', 'Gujarat', 'Rajasthan', 'Uttar Pradesh', 'West Bengal'],
+    'United States': ['California', 'New York', 'Texas', 'Florida', 'Illinois', 'Washington'],
+    'United Kingdom': ['England', 'Scotland', 'Wales', 'Northern Ireland'],
+    'Canada': ['Ontario', 'Quebec', 'British Columbia', 'Alberta'],
+    'Australia': ['New South Wales', 'Victoria', 'Queensland', 'Western Australia'],
+    'Germany': ['Bavaria', 'Baden-Württemberg', 'North Rhine-Westphalia'],
+    'France': ['Île-de-France', 'Provence-Alpes-Côte d\'Azur', 'Normandy']
+  };
 
-    zipMap: any = {
-        'Tamil Nadu': ['600001', '600002', '600010', '630001', '641001'],
-        'Maharashtra': ['400001', '400002', '411001', '421001'],
-        'Karnataka': ['560001', '560002', '570001', '575001'],
-        'Delhi': ['110001', '110002', '110003', '110010'],
-        'California': ['90001', '90210', '94105', '95014'],
-        'New York': ['10001', '10002', '10036', '11201'],
-        'England': ['EC1A 1BB', 'SW1A 1AA', 'WC2N 5DU'],
-        'Ontario': ['M5V 3A8', 'K1A 0A9', 'L4B 1A5'],
-    };
+  zipMap: any = {
+    'Tamil Nadu': ['600001', '600002', '600010', '630001', '641001'],
+    'Maharashtra': ['400001', '400002', '411001', '421001'],
+    'Karnataka': ['560001', '560002', '570001', '575001'],
+    'Delhi': ['110001', '110002', '110003', '110010'],
+    'California': ['90001', '90210', '94105', '95014'],
+    'New York': ['10001', '10002', '10036', '11201'],
+    'England': ['EC1A 1BB', 'SW1A 1AA', 'WC2N 5DU'],
+    'Ontario': ['M5V 3A8', 'K1A 0A9', 'L4B 1A5'],
+  };
 
-    constructor(private customerService: CustomerService, private router: Router) { }
+  constructor(private customerService: CustomerService, private router: Router) { }
 
-    onCountryChange() {
-        this.form.state = '';
-        this.form.zipCode = '';
-        this.states = this.stateMap[this.form.country] || [];
-        this.zipCodes = [];
-    }
+  onCountryChange() {
+    this.form.state = '';
+    this.form.zipCode = '';
+    this.states = this.stateMap[this.form.country] || [];
+    this.zipCodes = [];
+  }
 
-    onStateChange() {
-        this.form.zipCode = '';
-        this.zipCodes = this.zipMap[this.form.state] || ['110000', '200000', '300000', '400000', '500000'];
-    }
+  onStateChange() {
+    this.form.zipCode = '';
+    this.zipCodes = this.zipMap[this.form.state] || ['110000', '200000', '300000', '400000', '500000'];
+  }
 
-    register() {
-        this.errorMsg = '';
-        if (!this.form.name) { this.errorMsg = 'Name is required'; return; }
-        if (!this.form.country) { this.errorMsg = 'Country is required'; return; }
-        if (!this.form.state) { this.errorMsg = 'State is required'; return; }
-        if (!this.form.city) { this.errorMsg = 'City is required'; return; }
-        if (!this.form.address1) { this.errorMsg = 'Address1 is required'; return; }
-        if (!this.form.zipCode) { this.errorMsg = 'Zip Code is required'; return; }
-        if (!this.form.phoneNumber) { this.errorMsg = 'Phone Number is required'; return; }
-        if (this.form.phoneNumber.startsWith('0')) { this.errorMsg = 'Phone Number should not start with 0'; return; }
-        if (!this.form.email) { this.errorMsg = 'Email is required'; return; }
-        if (!this.form.password) { this.errorMsg = 'Password is required'; return; }
-        if (this.form.password.length < 10) { this.errorMsg = 'Your password must be at least 10 characters long, containing at least one number, one uppercase letter and one alphanumeric character'; return; }
-        if (!/(?=.*[A-Z])(?=.*[0-9])/.test(this.form.password)) { this.errorMsg = 'Your password must be at least 10 characters long, containing at least one number, one uppercase letter and one alphanumeric character'; return; }
-        if (this.form.password !== this.confirmPassword) { this.errorMsg = 'Passwords do not match'; return; }
+  register() {
+    this.errorMsg = '';
+    if (!this.form.name) { this.errorMsg = 'Name is required'; return; }
+    if (!this.form.country) { this.errorMsg = 'Country is required'; return; }
+    if (!this.form.state) { this.errorMsg = 'State is required'; return; }
+    if (!this.form.city) { this.errorMsg = 'City is required'; return; }
+    if (!this.form.address1) { this.errorMsg = 'Address1 is required'; return; }
+    if (!this.form.zipCode) { this.errorMsg = 'Zip Code is required'; return; }
+    if (!this.form.phoneNumber) { this.errorMsg = 'Phone Number is required'; return; }
+    if (this.form.phoneNumber.startsWith('0')) { this.errorMsg = 'Phone Number should not start with 0'; return; }
+    if (!this.form.email) { this.errorMsg = 'Email is required'; return; }
+    if (!this.form.password) { this.errorMsg = 'Password is required'; return; }
+    if (this.form.password.length < 10) { this.errorMsg = 'Your password must be at least 10 characters long, containing at least one number, one uppercase letter and one alphanumeric character'; return; }
+    if (!/(?=.*[A-Z])(?=.*[0-9])/.test(this.form.password)) { this.errorMsg = 'Your password must be at least 10 characters long, containing at least one number, one uppercase letter and one alphanumeric character'; return; }
+    if (this.form.password !== this.confirmPassword) { this.errorMsg = 'Passwords do not match'; return; }
 
-        this.loading = true;
-        this.customerService.register(this.form).subscribe({
-            next: res => {
-                this.loading = false;
-                if (res.success) {
-                    this.successMsg = res.message;
-                    this.successData = res.data;
-                    setTimeout(() => this.router.navigate(['/login']), 4000);
-                } else {
-                    this.errorMsg = res.message;
-                }
-            },
-            error: err => {
-                this.loading = false;
-                this.errorMsg = err?.error?.message || 'Registration failed. Please try again.';
-            }
-        });
-    }
+    this.loading = true;
+    this.customerService.register(this.form).subscribe({
+      next: res => {
+        this.loading = false;
+        if (res.success) {
+          this.successMsg = res.message;
+          this.successData = res.data;
+          setTimeout(() => this.router.navigate(['/login']), 4000);
+        } else {
+          this.errorMsg = res.message;
+        }
+      },
+      error: err => {
+        this.loading = false;
+        this.errorMsg = err?.error?.message || 'Registration failed. Please try again.';
+      }
+    });
+  }
 }

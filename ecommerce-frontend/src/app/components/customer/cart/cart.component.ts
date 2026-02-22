@@ -5,8 +5,8 @@ import { AuthService } from '../../../services/auth.service';
 import { CartItem } from '../../../models/models';
 
 @Component({
-    selector: 'app-cart',
-    template: `
+  selector: 'app-cart',
+  template: `
     <app-navbar></app-navbar>
     <div class="page-container">
       <h1 class="page-title">My Cart</h1>
@@ -37,7 +37,6 @@ import { CartItem } from '../../../models/models';
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn btn-success btn-sm" (click)="updateItem(item, getUpdatedQty(item.cartItemId))">✏️ Update</button>
-              <button class="btn btn-warning btn-sm" (click)="decreaseQty(item)">➖ Delete</button>
               <button class="btn btn-danger btn-sm" (click)="removeItem(item)">🗑️ Remove</button>
             </div>
           </div>
@@ -62,70 +61,70 @@ import { CartItem } from '../../../models/models';
   `
 })
 export class CartComponent implements OnInit {
-    cartItems: CartItem[] = [];
-    customerId = '';
-    errorMsg = '';
-    successMsg = '';
-    loading = true;
-    updatedQtyMap: Map<number, number> = new Map();
+  cartItems: CartItem[] = [];
+  customerId = '';
+  errorMsg = '';
+  successMsg = '';
+  loading = true;
+  updatedQtyMap: Map<number, number> = new Map();
 
-    constructor(private cartService: CartService, private authService: AuthService, private router: Router) { }
+  constructor(private cartService: CartService, private authService: AuthService, private router: Router) { }
 
-    ngOnInit() {
-        const customer = this.authService.getCustomer();
-        if (customer) { this.customerId = customer.customerId; this.loadCart(); }
-    }
+  ngOnInit() {
+    const customer = this.authService.getCustomer();
+    if (customer) { this.customerId = customer.customerId; this.loadCart(); }
+  }
 
-    loadCart() {
-        this.cartService.getCart(this.customerId).subscribe({
-            next: res => { this.loading = false; this.cartItems = res.data || []; },
-            error: () => { this.loading = false; }
-        });
-    }
+  loadCart() {
+    this.cartService.getCart(this.customerId).subscribe({
+      next: res => { this.loading = false; this.cartItems = res.data || []; },
+      error: () => { this.loading = false; }
+    });
+  }
 
-    prepareUpdate(item: CartItem, qty: number) {
-        this.updatedQtyMap.set(item.cartItemId!, qty);
-    }
+  prepareUpdate(item: CartItem, qty: number) {
+    this.updatedQtyMap.set(item.cartItemId!, qty);
+  }
 
-    getUpdatedQty(cartItemId?: number): number {
-        return this.updatedQtyMap.get(cartItemId!) || 1;
-    }
+  getUpdatedQty(cartItemId?: number): number {
+    return this.updatedQtyMap.get(cartItemId!) || 1;
+  }
 
-    updateItem(item: CartItem, newQty: number) {
-        this.errorMsg = ''; this.successMsg = '';
-        this.cartService.updateQuantity(this.customerId, item.cartItemId!, newQty).subscribe({
-            next: res => {
-                if (res.success) { this.successMsg = 'Cart updated!'; this.loadCart(); setTimeout(() => this.successMsg = '', 3000); }
-                else { this.errorMsg = res.message; }
-            },
-            error: err => { this.errorMsg = err?.error?.message || 'Product limit exceeded'; }
-        });
-    }
+  updateItem(item: CartItem, newQty: number) {
+    this.errorMsg = ''; this.successMsg = '';
+    this.cartService.updateQuantity(this.customerId, item.cartItemId!, newQty).subscribe({
+      next: res => {
+        if (res.success) { this.successMsg = 'Cart updated!'; this.loadCart(); setTimeout(() => this.successMsg = '', 3000); }
+        else { this.errorMsg = res.message; }
+      },
+      error: err => { this.errorMsg = err?.error?.message || 'Product limit exceeded'; }
+    });
+  }
 
-    decreaseQty(item: CartItem) {
-        if (item.quantity <= 1) { this.errorMsg = 'Unable to delete product any further: Minimum quantity reached'; return; }
-        this.updateItem(item, item.quantity - 1);
-    }
+  decreaseQty(item: CartItem) {
+    if (item.quantity <= 1) { this.errorMsg = 'Unable to delete product any further: Minimum quantity reached'; return; }
+    this.updateItem(item, item.quantity - 1);
+  }
 
-    removeItem(item: CartItem) {
-        this.errorMsg = ''; this.successMsg = '';
-        this.cartService.removeItem(this.customerId, item.cartItemId!).subscribe({
-            next: res => {
-                if (res.success) { this.successMsg = 'Item removed from cart'; this.loadCart(); setTimeout(() => this.successMsg = '', 3000); }
-                else { this.errorMsg = 'Unable to remove product any further: Minimum quantity reached.'; }
-            },
-            error: () => { this.errorMsg = 'Unable to remove product any further: Minimum quantity reached.'; }
-        });
-    }
+  removeItem(item: CartItem) {
+    this.errorMsg = ''; this.successMsg = '';
+    this.cartService.removeItem(this.customerId, item.cartItemId!).subscribe({
+      next: res => {
+        if (res.success) { this.successMsg = 'Item removed from cart'; this.loadCart(); setTimeout(() => this.successMsg = '', 3000); }
+        else { this.errorMsg = 'Unable to remove product any further: Minimum quantity reached.'; }
+      },
+      error: () => { this.errorMsg = 'Unable to remove product any further: Minimum quantity reached.'; }
+    });
+  }
 
-    getTotalPrice(): number {
-        return this.cartItems.reduce((sum, item) => sum + (item.productPrice * item.quantity), 0);
-    }
+  getTotalPrice(): number {
+    return this.cartItems.reduce((sum, item) => sum + (item.productPrice * item.quantity), 0);
+  }
 
-    checkout() {
-        if (this.cartItems.length === 0) { this.errorMsg = 'Cart is empty, please add products to check out'; return; }
-        this.router.navigate(['/payment'], { state: { cartItems: this.cartItems, totalPrice: this.getTotalPrice() } });
-    }
+  checkout() {
+    if (this.cartItems.length === 0) { this.errorMsg = 'Cart is empty, please add products to check out'; return; }
+    this.router.navigate(['/payment'], { state: { cartItems: this.cartItems, totalPrice: this.getTotalPrice() } });
+  }
 
-    goHome() { this.router.navigate(['/home']); }
+  goHome() { this.router.navigate(['/home']); }
 }
